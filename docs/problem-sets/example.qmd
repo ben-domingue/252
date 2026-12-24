@@ -1,0 +1,89 @@
+---
+title: "EDUC 252: Problem set example"
+author:
+  - "Student One"
+  - "Student Two"
+date: today
+format:
+  html:
+    embed-resources: true        # one file, with figures inside it
+    html-math-method: mathml
+    toc: false
+    code-overflow: wrap
+    include-in-header:
+      text: |
+        <style>
+          .problem { display: flex; flex-direction: column; }
+          .problem > .human { order: -1; border-left: 5px solid #8c1515;
+                              background: #faf7f2; padding: 1rem 1.3rem 0.4rem; margin-bottom: 1rem; }
+          .human::before { content: "Our answer"; font-weight: 700; color: #8c1515;
+                           display: block; margin-bottom: 0.5rem; }
+          .problem > * { min-width: 0; max-width: 100%; }
+        </style>
+execute:
+  warning: false
+  message: false
+---
+
+*This example shows the format. The names are made up, and the question comes from the [likelihood lesson](https://ben-domingue.github.io/irw-course/lessons/likelihood.html), not from a problem set.*
+
+## Problem 1
+
+**The question.** In the chess data, how strongly does a player's Elo rating predict solving a problem? Does the answer change when each problem gets its own intercept?
+
+::::: {.problem #p1}
+
+:::: {.callout-note .machine collapse="true" title="Machine work"}
+
+**Tools used:** Claude Code wrote the code for the figure. We wrote the two regressions and checked that the curves in the figure match their coefficients.
+
+```{r}
+url <- "https://redivis.com/api/v1/tables/datapages.item_response_warehouse:v57_0.chess_lnirt/rows?format=csv"
+df <- read.csv(url)
+df <- df[!is.na(df$resp), ]
+
+pooled <- glm(resp ~ cov_elo, family = binomial, data = df)
+by_item <- glm(resp ~ 0 + factor(item) + cov_elo, family = binomial, data = df)
+
+slopes <- data.frame(
+  Model = c("One intercept for all problems", "An intercept for each problem"),
+  Slope = c(coef(pooled)[["cov_elo"]], coef(by_item)[["cov_elo"]])
+)
+slopes
+```
+
+```{r}
+draw_curves <- function() {
+  elo <- seq(-3, 3, length.out = 200)
+  b0 <- coef(by_item)[grep("item", names(coef(by_item)))]
+  par(mar = c(4, 4, 1, 1))
+  plot(NULL, xlim = c(-3, 3), ylim = c(0, 1),
+       xlab = "Elo (standardized)", ylab = "Probability of solving")
+  for (b in b0) lines(elo, plogis(b + coef(by_item)[["cov_elo"]] * elo), col = "grey75")
+  lines(elo, plogis(coef(pooled)[1] + coef(pooled)[2] * elo), col = "#8c1515", lwd = 3)
+}
+```
+
+::::
+
+:::: {.human}
+
+*Drafted by: Student One*
+
+Elo predicts solving, and the slope depends on whether we let the problems differ. With one intercept for everything, a player one SD higher in Elo has log odds of solving that are `r round(slopes$Slope[1], 2)` higher. When each problem gets its own intercept, that number is `r round(slopes$Slope[2], 2)`.
+
+```{r}
+#| echo: false
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: "Forty grey curves, one per chess problem, and a flatter red curve for the pooled model."
+draw_curves()
+```
+
+The figure shows why. Each grey curve is one problem, and the problems range from very easy to very hard. The red curve ignores those differences, so it has to average over them, and an average of steep curves in different places is a flatter curve. We'd use the larger slope to talk about a given problem.
+
+We first thought the change meant that stronger players had seen easier problems. We checked, and that can't be it: every player attempted all 40. We are less sure about the grey curves sharing one slope, since our model forces them to.
+
+::::
+
+:::::

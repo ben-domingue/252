@@ -1,0 +1,56 @@
+---
+title: "EDUC 252: How to submit problem sets"
+format:
+  html:
+    embed-resources: true
+    toc: false
+---
+
+I want to spend my time reading what you think, not scrolling through output. Each problem you turn in will thus have two parts:
+
+1. **Your answer.** You write this. It sits on top, and it is what I will focus on.
+2. **The machine work.** This is everything underneath the answer: code, output, and anything an AI tool wrote. It is collapsed, and I will open it when I want to see where something came from.
+
+You are encouraged to use AI tools for the second part. The first part is yours. Look at [the example](example.html) before going further, given that it is easier to see than to describe. You can also download [the file that made it](example.qmd){download="example.qmd"}.
+
+## Your answer
+
+Aim for roughly 150 words per problem, plus at most two figures or tables. A good answer does three things:
+
+- **It answers the question.** Start with the answer, not with what you ran.
+- **It points to the evidence.** Which number or figure supports your answer? Choosing it is part of the work.
+- **It tells me what you checked or what you are unsure of.** "We expected X, saw Y, and think it is because of Z" is a great thing to read.
+
+Please write this part yourselves. Asking an AI tool to explain a concept is fine; having it draft or rewrite your answer is not. If your writing is a little rough, that is fine too.
+
+If a problem asks for a derivation, the derivation goes in your answer and doesn't count toward the 150 words. You can type it or include a photo of handwritten work.
+
+## The machine work
+
+Include the code and output that your answer rests on. Start with a line on which tools you used and what for (e.g., "Claude Code wrote the simulation; we changed the sample sizes"). You don't need to include chat transcripts or everything you tried. You are responsible for understanding what the code does.
+
+## Working in groups
+
+Groups of 2–3 turn in one submission with everyone's name on it. For each problem, one person drafts the answer and puts their name on the "Drafted by" line. Take turns. That said, everyone should be ready to explain every answer, including the ones they didn't draft.
+
+## Setting up (once)
+
+1. Install [R](https://cloud.r-project.org) and then [RStudio](https://posit.co/download/rstudio-desktop/). RStudio comes with Quarto, which turns your file into a web page.
+2. In the RStudio console, run `install.packages("rmarkdown")`.
+3. Download [template.qmd](template.qmd){download="template.qmd"}, open it in RStudio, and click **Render**. You should get a file called `template.html`.
+4. Upload both files to the practice assignment on Canvas. Please do this before the first problem set is due, so that we can sort out any setup trouble early.
+
+## Each week
+
+1. Make a copy of `template.qmd` and name it with the problem set and your last names: `ps1_garcia_lee.qmd`.
+2. Change the title and the authors at the top. Add or remove problems so that the numbers match the problem set.
+3. Do the work in the machine part, then write your answer in the human part. In the file, the machine part comes first; the rendered page puts your answer on top.
+4. Click **Render**, then open the `.html` file in a browser. Is your answer on top for each problem? Do the figures show up?
+5. Upload **both** files to Canvas: `ps1_garcia_lee.html` and `ps1_garcia_lee.qmd`.
+
+## When something goes wrong
+
+- **It won't render.** The message usually names the line where the code failed. Quarto starts from a clean slate, so code that works in your console can fail here if it depends on something you ran earlier.
+- **The answer and machine work run together.** One of the `:::` lines was probably deleted. Copy a fresh block from the template.
+- **"object not found" in your answer.** The figure or table has to be made in the machine part of the same problem, or in an earlier one.
+- **You can't get past it.** Post the error message on Ed. If the deadline is close, upload the `.qmd` along with a Word document or PDF that has the same two parts for each problem.

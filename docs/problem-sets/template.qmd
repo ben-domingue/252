@@ -1,0 +1,111 @@
+---
+title: "EDUC 252: Problem set 0"
+author:
+  - "First Last"
+  - "First Last"
+date: today
+format:
+  html:
+    embed-resources: true        # one file, with figures inside it
+    html-math-method: mathml
+    toc: false
+    code-overflow: wrap
+    include-in-header:
+      text: |
+        <style>
+          .problem { display: flex; flex-direction: column; }
+          .problem > .human { order: -1; border-left: 5px solid #8c1515;
+                              background: #faf7f2; padding: 1rem 1.3rem 0.4rem; margin-bottom: 1rem; }
+          .human::before { content: "Our answer"; font-weight: 700; color: #8c1515;
+                           display: block; margin-bottom: 0.5rem; }
+          .problem > * { min-width: 0; max-width: 100%; }
+        </style>
+execute:
+  warning: false
+  message: false
+---
+
+<!--
+HOW THIS FILE WORKS (you can leave this comment in; it will not show up)
+- Each problem has two parts: "machine" (code, output, AI-written text) and
+  "human" (your answer). Type between the ::: lines and leave those lines alone.
+- The machine part comes first here because R runs from top to bottom, so your
+  answer can use what the code made. The rendered page puts your answer on top.
+- To show a figure or table in your answer, make it in the machine part, then
+  print it from a small chunk in the human part. See example.html.
+- More problems? Copy a whole block and change the number in BOTH places
+  ("## Problem 4" and "#p4").
+-->
+
+## Problem 1
+
+::::: {.problem #p1}
+
+:::: {.callout-note .machine collapse="true" title="Machine work"}
+
+**Tools used:** *(e.g., Claude Code wrote the simulation; we edited the plot. Or: none.)*
+
+```{r}
+# Your code for problem 1 goes here.
+```
+
+::::
+
+:::: {.human}
+
+*Drafted by: NAME*
+
+Write your answer here, in your own words (roughly 150 words).
+
+::::
+
+:::::
+
+## Problem 2
+
+::::: {.problem #p2}
+
+:::: {.callout-note .machine collapse="true" title="Machine work"}
+
+**Tools used:** *(e.g., Claude Code wrote the simulation; we edited the plot. Or: none.)*
+
+```{r}
+# Your code for problem 2 goes here.
+```
+
+::::
+
+:::: {.human}
+
+*Drafted by: NAME*
+
+Write your answer here, in your own words (roughly 150 words).
+
+::::
+
+:::::
+
+## Problem 3
+
+::::: {.problem #p3}
+
+:::: {.callout-note .machine collapse="true" title="Machine work"}
+
+**Tools used:** *(e.g., Claude Code wrote the simulation; we edited the plot. Or: none.)*
+
+```{r}
+# Your code for problem 3 goes here.
+```
+
+::::
+
+:::: {.human}
+
+*Drafted by: NAME*
+
+Write your answer here, in your own words (roughly 150 words).
+
+::::
+
+:::::
+
