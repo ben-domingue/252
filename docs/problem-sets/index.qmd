@@ -53,4 +53,4 @@ Groups of 2–3 turn in one submission with everyone's name on it. For each prob
 - **It won't render.** The message usually names the line where the code failed. Quarto starts from a clean slate, so code that works in your console can fail here if it depends on something you ran earlier.
 - **The answer and machine work run together.** One of the `:::` lines was probably deleted. Copy a fresh block from the template.
 - **"object not found" in your answer.** The figure or table has to be made in the machine part of the same problem, or in an earlier one.
-- **You can't get past it.** Post the error message on Ed. If the deadline is close, upload the `.qmd` along with a Word document or PDF that has the same two parts for each problem.
+- **You can't get past it.** [Open an issue](https://github.com/ben-domingue/252/issues/new) with the error message and tag me (`@ben-domingue`). Issues are public, so please leave out your written answers. If the deadline is close, upload the `.qmd` along with a Word document or PDF that has the same two parts for each problem.
