@@ -1,8 +1,7 @@
 ---
 title: "EDUC 252: Problem set example"
 author:
-  - "Student One"
-  - "Student Two"
+  - "Ben Domingue"
 date: today
 format:
   html:
@@ -25,42 +24,46 @@ execute:
   message: false
 ---
 
-*This example shows the format. The names are made up, and the question comes from the [likelihood lesson](https://ben-domingue.github.io/irw-course/lessons/likelihood.html), not from a problem set.*
+*This example shows the format. The question comes from the [likelihood lesson](https://ben-domingue.github.io/irw-course/lessons/likelihood.html), not from a problem set.*
 
 ## Problem 1
 
-**The question.** In the chess data, how strongly does a player's Elo rating predict solving a problem? Does the answer change when each problem gets its own intercept?
+**The question.** In the chess data, how strongly does a player's Elo rating predict solving a problem? Does the answer change when we look at each problem separately?
 
 ::::: {.problem #p1}
 
 :::: {.callout-note .machine collapse="true" title="Machine work"}
 
-**Tools used:** Claude Code wrote the code for the figure. We wrote the two regressions and checked that the curves in the figure match their coefficients.
+**Tools used:** Claude Code wrote the code for the regressions and the figure.
 
 ```{r}
 url <- "https://redivis.com/api/v1/tables/datapages.item_response_warehouse:v57_0.chess_lnirt/rows?format=csv"
 df <- read.csv(url)
 df <- df[!is.na(df$resp), ]
 
+# One regression that ignores which problem each response came from
 pooled <- glm(resp ~ cov_elo, family = binomial, data = df)
-by_item <- glm(resp ~ 0 + factor(item) + cov_elo, family = binomial, data = df)
 
-slopes <- data.frame(
-  Model = c("One intercept for all problems", "An intercept for each problem"),
-  Slope = c(coef(pooled)[["cov_elo"]], coef(by_item)[["cov_elo"]])
-)
-slopes
+# The same regression, fit separately to each problem
+by_item <- sapply(split(df, df$item), function(d)
+  coef(glm(resp ~ cov_elo, family = binomial, data = d)))
+
+# The slopes on Elo
+round(coef(pooled)[["cov_elo"]], 2)
+round(summary(by_item[2, ]), 2)
 ```
 
 ```{r}
 draw_curves <- function() {
   elo <- seq(-3, 3, length.out = 200)
-  b0 <- coef(by_item)[grep("item", names(coef(by_item)))]
-  par(mar = c(4, 4, 1, 1))
-  plot(NULL, xlim = c(-3, 3), ylim = c(0, 1),
-       xlab = "Elo (standardized)", ylab = "Probability of solving")
-  for (b in b0) lines(elo, plogis(b + coef(by_item)[["cov_elo"]] * elo), col = "grey75")
+  par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
+  blank <- function(title) plot(NULL, xlim = c(-3, 3), ylim = c(0, 1), main = title,
+    xlab = "Elo (standardized)", ylab = "Probability of solving")
+  blank("All problems together")
   lines(elo, plogis(coef(pooled)[1] + coef(pooled)[2] * elo), col = "#8c1515", lwd = 3)
+  blank("Each problem separately")
+  for (i in 1:ncol(by_item))
+    lines(elo, plogis(by_item[1, i] + by_item[2, i] * elo), col = "grey60")
 }
 ```
 
@@ -68,21 +71,19 @@ draw_curves <- function() {
 
 :::: {.human}
 
-*Drafted by: Student One*
+*Drafted by: Ben*
 
-Elo predicts solving, and the slope depends on whether we let the problems differ. With one intercept for everything, a player one SD higher in Elo has log odds of solving that are `r round(slopes$Slope[1], 2)` higher. When each problem gets its own intercept, that number is `r round(slopes$Slope[2], 2)`.
+A player's Elo rating is based on their performance in actual chess games and we are now asking whether this rating predicts their performance on multiple choice chess problems. Elo does predict such performance. When we first consider `resp~elo` without differentiating between items (see left panel), a relatively weak player with Elo of -1 has a roughly 30\% probability of producing a correct response versus a 60\% probability for a stronger player with Elo of 1. 
 
 ```{r}
 #| echo: false
-#| fig-width: 6
-#| fig-height: 3.5
-#| fig-alt: "Forty grey curves, one per chess problem, and a flatter red curve for the pooled model."
+#| fig-width: 9
+#| fig-height: 4
+#| fig-alt: "Two panels. Left: one curve for all problems together, rising from about 0.15 to 0.8. Right: forty curves, one per problem, that differ in height and steepness."
 draw_curves()
 ```
 
-The figure shows why. Each grey curve is one problem, and the problems range from very easy to very hard. The red curve ignores those differences, so it has to average over them, and an average of steep curves in different places is a flatter curve. We'd use the larger slope to talk about a given problem.
-
-We first thought the change meant that stronger players had seen easier problems. We checked, and that can't be it: every player attempted all 40. We are less sure about the grey curves sharing one slope, since our model forces them to.
+When we fit such curves to individual items, the results show a lot of variation. Some items are relatively easy such that a weak player (again with Elo of -1) has over a 50\% probability of a correct response whereas other items are much more difficult such that an Elo of -1 predicts a nearly zero probability of a correct response. We can also see that some items are 'steeper' in that the probability changes much more rapidly as a function of Elo score relative to other items.
 
 ::::
 
